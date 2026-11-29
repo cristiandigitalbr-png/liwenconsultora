@@ -569,7 +569,7 @@ footer a:hover{color:var(--crema)}
       <div class="campo"><label for="nombre">Nombre y apellido *</label><input id="nombre" name="Nombre" required autocomplete="name"></div>
       <div class="campo"><label for="empresa">Empresa</label><input id="empresa" name="Empresa" autocomplete="organization"></div>
       <div class="campo"><label for="tel">WhatsApp *</label><input id="tel" name="WhatsApp" type="tel" required autocomplete="tel" placeholder="Ej.: 358 4123456"></div>
-      <div class="campo"><label for="localidad">Localidad</label><input id="localidad" name="Localidad" placeholder="Ej.: Río Cuarto, Laboulaye, Villa Huidobro…"></div>
+      <div class="campo"><label for="localidad">Localidad *</label><input id="localidad" name="Localidad" required placeholder="Ej.: Río Cuarto, Laboulaye, Villa Huidobro…"></div>
       <div class="campo full">
         <label>¿Qué te interesa?</label>
         <div class="opciones" id="opciones">
@@ -630,7 +630,7 @@ footer a:hover{color:var(--crema)}
    email: casilla donde llegan las consultas del formulario (vía FormSubmit).
    whatsapp: número con código de país, solo dígitos (ej. 5493584000000). Vacío = botón oculto. */
 const CONFIG = {
-  email: "cristiansabyj7@gmail.com",
+  email: "2117eb8a205064042972e0d1456a876b",
   whatsapp: ""
 };
 
@@ -700,7 +700,7 @@ const form = document.getElementById('form'), msg = document.getElementById('for
 const mostrar = (t, tipo) => { msg.textContent = t; msg.className = 'form-msg ' + tipo; };
 form.addEventListener('submit', async e => {
   e.preventDefault();
-  if (!form.checkValidity()) { mostrar('Por favor completá tu nombre y tu WhatsApp.', 'err'); form.reportValidity(); return; }
+  if (!form.checkValidity()) { mostrar('Por favor completá tu nombre, tu WhatsApp y tu localidad.', 'err'); form.reportValidity(); return; }
   if (form._honey.value) return;
   if (!CONFIG.email) { mostrar('El formulario todavía no está conectado. Pronto vas a poder enviarnos tu consulta.', 'err'); return; }
   const datos = Object.fromEntries(new FormData(form));
@@ -712,11 +712,17 @@ form.addEventListener('submit', async e => {
     const r = await fetch(`https://formsubmit.co/ajax/${CONFIG.email}`, {
       method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(datos)
     });
-    if (!r.ok) throw 0;
+    const res = await r.json().catch(() => ({}));
+    console.log('FormSubmit:', r.status, res);
+    if (!r.ok || String(res.success) !== 'true') {
+      mostrar('No se pudo enviar: ' + (res.message || ('error ' + r.status)), 'err');
+      return;
+    }
     form.reset(); document.querySelector('#opciones input[value="Integral"]').checked = true;
     mostrar('¡Gracias! Recibimos tu consulta y te vamos a contactar a la brevedad.', 'ok');
   } catch (err) {
-    mostrar('No pudimos enviar la consulta. Probá de nuevo en unos minutos.', 'err');
+    console.log('FormSubmit error:', err);
+    mostrar(location.protocol === 'file:' ? 'El formulario solo funciona con la web publicada (no abriendo el archivo directo).' : 'No pudimos enviar la consulta. Probá de nuevo en unos minutos.', 'err');
   } finally { btn.disabled = false; btn.style.opacity = 1; }
 });
 </script>
