@@ -150,8 +150,9 @@ section{padding:110px 0}
 
 /* para quién */
 .quien{padding-top:0}
-.quien-box{background:var(--blanco);border-radius:30px;padding:3.4rem;display:grid;grid-template-columns:1fr 1.2fr;gap:3rem;align-items:center;box-shadow:var(--sombra)}
-.chips{display:flex;flex-wrap:wrap;gap:.75rem}
+.quien-box{background:var(--blanco);border-radius:30px;padding:3.4rem;display:grid;grid-template-columns:1fr;gap:2.2rem;justify-items:center;text-align:center;box-shadow:var(--sombra)}
+.quien-box h2{max-width:22ch;margin-left:auto;margin-right:auto}
+.chips{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;max-width:820px}
 .chip{padding:.7em 1.3em;border-radius:99px;background:var(--crema);border:1px solid var(--arena);font-size:.97rem;color:var(--petroleo)}
 
 /* significado */
@@ -206,11 +207,12 @@ form .btn{justify-self:start;grid-column:1/-1}
 /* footer */
 footer{background:var(--noche);color:#C9D3DB;padding:80px 0 30px}
 .foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,.1)}
-.foot-grid img{width:230px;margin-bottom:1.2rem}
+.foot-grid{text-align:center;align-items:start}
+.foot-grid img{width:230px;margin:0 auto 1.2rem}
 footer h5{font-family:var(--sans);font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;color:var(--dorado-claro);margin-bottom:1.2rem;font-weight:700}
 footer ul{list-style:none;display:grid;gap:.6rem}
 footer a:hover{color:var(--crema)}
-.copy{padding-top:1.6rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.88rem}
+.copy{padding-top:1.6rem;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.6rem;font-size:.88rem}
 
 /* whatsapp flotante */
 .wa{position:fixed;right:22px;bottom:22px;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;display:none;place-items:center;box-shadow:0 10px 30px -8px rgba(0,0,0,.4);z-index:60;transition:.25s}
