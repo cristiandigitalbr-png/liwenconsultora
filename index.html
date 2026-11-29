@@ -568,9 +568,8 @@ footer a:hover{color:var(--crema)}
     <form id="form" class="reveal" novalidate>
       <div class="campo"><label for="nombre">Nombre y apellido *</label><input id="nombre" name="Nombre" required autocomplete="name"></div>
       <div class="campo"><label for="empresa">Empresa</label><input id="empresa" name="Empresa" autocomplete="organization"></div>
-      <div class="campo"><label for="email">Email *</label><input id="email" name="Email" type="email" required autocomplete="email"></div>
-      <div class="campo"><label for="tel">Teléfono / WhatsApp *</label><input id="tel" name="Telefono" type="tel" required autocomplete="tel"></div>
-      <div class="campo full"><label for="localidad">Localidad</label><input id="localidad" name="Localidad" placeholder="Ej.: Río Cuarto, Laboulaye, Villa Huidobro…"></div>
+      <div class="campo"><label for="tel">WhatsApp *</label><input id="tel" name="WhatsApp" type="tel" required autocomplete="tel" placeholder="Ej.: 358 4123456"></div>
+      <div class="campo"><label for="localidad">Localidad</label><input id="localidad" name="Localidad" placeholder="Ej.: Río Cuarto, Laboulaye, Villa Huidobro…"></div>
       <div class="campo full">
         <label>¿Qué te interesa?</label>
         <div class="opciones" id="opciones">
@@ -631,7 +630,7 @@ footer a:hover{color:var(--crema)}
    email: casilla donde llegan las consultas del formulario (vía FormSubmit).
    whatsapp: número con código de país, solo dígitos (ej. 5493584000000). Vacío = botón oculto. */
 const CONFIG = {
-  email: "",
+  email: "cristiansabyj7@gmail.com",
   whatsapp: ""
 };
 
@@ -701,7 +700,7 @@ const form = document.getElementById('form'), msg = document.getElementById('for
 const mostrar = (t, tipo) => { msg.textContent = t; msg.className = 'form-msg ' + tipo; };
 form.addEventListener('submit', async e => {
   e.preventDefault();
-  if (!form.checkValidity()) { mostrar('Por favor completá nombre, email y teléfono.', 'err'); form.reportValidity(); return; }
+  if (!form.checkValidity()) { mostrar('Por favor completá tu nombre y tu WhatsApp.', 'err'); form.reportValidity(); return; }
   if (form._honey.value) return;
   if (!CONFIG.email) { mostrar('El formulario todavía no está conectado. Pronto vas a poder enviarnos tu consulta.', 'err'); return; }
   const datos = Object.fromEntries(new FormData(form));
