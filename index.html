@@ -978,35 +978,32 @@ var CONFIG = {
       if (!CONFIG.formEmail) { notify('El formulario todavía no está conectado. Mientras tanto, escribinos por WhatsApp.', 'err'); return; }
       if (location.protocol === 'file:') { notify('El formulario funciona solo con la web publicada.', 'err'); return; }
 
-      var data = {};
-      new FormData(form).forEach(function (v, k) { if (k !== '_honey') data[k] = v; });
-      data._subject = 'Nueva consulta desde la web de Liwen Consultora';
-      data._template = 'table';
-
-      btn.disabled = true; btn.style.opacity = '.7';
-      fetch('https://formsubmit.co/ajax/' + CONFIG.formEmail, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(data)
-      })
-        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (res) { return { ok: r.ok, res: res }; }); })
-        .then(function (out) {
-          if (!out.ok || String(out.res.success) !== 'true') {
-            var detail = String(out.res.message || '');
-            if (/activat/i.test(detail)) {
-              // FormSubmit pide confirmar el correo la primera vez que recibe un envío
-              notify('Falta activar el formulario: revisá el correo ' + CONFIG.formEmail + ' (también Spam y Promociones) y tocá el botón de activación de FormSubmit.', 'err');
-            } else {
-              notify('No pudimos enviar la consulta. Probá de nuevo en unos minutos.' + (detail ? ' (' + detail + ')' : ''), 'err');
-            }
-            return;
-          }
-          form.reset();
-          notify('¡Gracias! Recibimos tu consulta y te vamos a contactar a la brevedad.', 'ok');
-        })
-        .catch(function () { notify('No pudimos enviar la consulta. Revisá tu conexión e intentá de nuevo.', 'err'); })
-        .then(function () { btn.disabled = false; btn.style.opacity = ''; });
+      // Envío clásico (POST normal): el método más compatible con FormSubmit.
+      // La primera vez, FormSubmit muestra una página pidiendo activar el correo.
+      var back = location.origin + location.pathname + '?enviado=1#contacto';
+      function hidden(name, value) {
+        var i = form.querySelector('input[name="' + name + '"]');
+        if (!i) { i = document.createElement('input'); i.type = 'hidden'; i.name = name; form.appendChild(i); }
+        i.value = value;
+      }
+      hidden('_subject', 'Nueva consulta desde la web de Liwen Consultora');
+      hidden('_template', 'table');
+      hidden('_captcha', 'false');
+      hidden('_next', back);
+      form.action = 'https://formsubmit.co/' + CONFIG.formEmail.trim();
+      form.method = 'POST';
+      btn.disabled = true; btn.style.opacity = '.7'; btn.textContent = 'Enviando…';
+      HTMLFormElement.prototype.submit.call(form);
     });
+
+    // Si el visitante vuelve con el botón Atrás, reactivar el botón
+    window.addEventListener('pageshow', function () { btn.disabled = false; btn.style.opacity = ''; btn.textContent = 'Enviar consulta'; });
+
+    // Al volver de FormSubmit: mensaje de confirmación
+    if (/[?&]enviado=1/.test(location.search)) {
+      notify('¡Gracias! Recibimos tu consulta y te vamos a contactar a la brevedad.', 'ok');
+      if (history.replaceState) history.replaceState(null, '', location.pathname + '#contacto');
+    }
   }
 
   /* --- Año en el footer --- */
