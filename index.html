@@ -992,7 +992,13 @@ var CONFIG = {
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (res) { return { ok: r.ok, res: res }; }); })
         .then(function (out) {
           if (!out.ok || String(out.res.success) !== 'true') {
-            notify('No pudimos enviar la consulta. Probá de nuevo en unos minutos.', 'err');
+            var detail = String(out.res.message || '');
+            if (/activat/i.test(detail)) {
+              // FormSubmit pide confirmar el correo la primera vez que recibe un envío
+              notify('Falta activar el formulario: revisá el correo ' + CONFIG.formEmail + ' (también Spam y Promociones) y tocá el botón de activación de FormSubmit.', 'err');
+            } else {
+              notify('No pudimos enviar la consulta. Probá de nuevo en unos minutos.' + (detail ? ' (' + detail + ')' : ''), 'err');
+            }
             return;
           }
           form.reset();
