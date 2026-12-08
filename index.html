@@ -188,16 +188,29 @@ em { font-style: italic; }
 .hero-actions .btn { width: 100%; }
 
 
+.hero-strip-wrap { padding-top: 34px; }
 .hero-strip {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 0;
-  border-bottom: 1px solid var(--line);
+  display: grid; grid-template-columns: 1fr 1fr;
+  background: #fff; border: 1px solid var(--line); border-radius: 22px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 30px 60px -38px rgba(20, 32, 28, .45);
+  overflow: hidden;
 }
-.hero-strip li {
-  padding: 16px 0; font-size: 13.5px; font-weight: 600; color: var(--forest);
-  border-bottom: 1px solid var(--line);
+.hero-strip li { position: relative; }
+.hero-strip li:nth-child(odd)::after, .hero-strip li:nth-child(-n+2)::before {
+  content: ""; position: absolute; background: var(--line);
 }
-.hero-strip li:nth-child(odd) { padding-right: 12px; }
-.hero-strip li:nth-child(even) { padding-left: 14px; border-left: 1px solid var(--line); }
+.hero-strip li:nth-child(odd)::after { top: 18%; bottom: 18%; right: 0; width: 1px; }
+.hero-strip li:nth-child(-n+2)::before { left: 14%; right: 14%; bottom: 0; height: 1px; }
+.hero-strip a {
+  display: flex; flex-direction: column; gap: 10px; height: 100%;
+  padding: 20px 18px 18px; text-decoration: none; color: var(--ink);
+  transition: background-color .35s var(--ease);
+}
+.hs-num { font-family: var(--serif); font-size: 22px; line-height: 1; color: var(--ochre); }
+.hs-label { font-size: 14px; font-weight: 600; line-height: 1.35; color: var(--forest); }
+.hs-arrow { margin-top: auto; font-size: 15px; color: var(--sage); transition: transform .35s var(--ease), color .35s; }
+.hero-strip a:hover { background: var(--sage-pale); }
+.hero-strip a:hover .hs-arrow { transform: translateX(6px); color: var(--forest); }
 
 /* ---------- 6. Secciones ---------- */
 .section { padding: var(--section-y) 0; }
@@ -410,6 +423,7 @@ em { font-style: italic; }
 .hero-actions { animation: fadeUp 1s .8s var(--ease) both; }
 .hero-bg img { animation: photoZoom 14s var(--ease) both; }
 @keyframes photoZoom { from { transform: scale(1.1); } to { transform: scale(1); } }
+.hero-strip { animation: fadeUp 1s .9s var(--ease) both; }
 .hero-strip li { animation: fadeUp .8s var(--ease) both; }
 .hero-strip li:nth-child(1) { animation-delay: 1s; }
 .hero-strip li:nth-child(2) { animation-delay: 1.08s; }
@@ -449,9 +463,13 @@ em { font-style: italic; }
   .eyebrow { align-items: flex-start; }
   .hero-actions { flex-direction: row; align-items: center; gap: 30px; }
   .hero-actions .btn, .process-cta .btn, .form-foot .btn { width: auto; }
-  .hero-strip { grid-template-columns: repeat(4, 1fr); }
-  .hero-strip li, .hero-strip li:nth-child(odd), .hero-strip li:nth-child(even) { padding: 20px 18px; border-left: 1px solid var(--line); border-bottom: 0; }
-  .hero-strip li:first-child { border-left: 0; padding-left: 0; }
+  .hero-strip-wrap { padding-top: 48px; }
+  .hero-strip { grid-template-columns: repeat(4, 1fr); border-radius: 26px; }
+  .hero-strip li:nth-child(-n+2)::before { display: none; }
+  .hero-strip li:not(:last-child)::after { content: ""; position: absolute; top: 22%; bottom: 22%; right: 0; width: 1px; background: var(--line); }
+  .hero-strip a { padding: 28px 26px 24px; gap: 14px; }
+  .hs-num { font-size: 26px; }
+  .hs-label { font-size: 15px; }
 
   .service-main { grid-template-columns: 120px 1fr; gap: 30px; padding: 48px 0 52px; }
   .service-pair { grid-template-columns: 1fr 1fr; gap: 40px; }
@@ -599,12 +617,12 @@ em { font-style: italic; }
       </div>
     </section>
 
-    <div class="container">
+    <div class="container hero-strip-wrap">
         <ul class="hero-strip" aria-label="Servicios">
-          <li>Búsqueda y selección</li>
-          <li>Evaluación de candidatos</li>
-          <li>Capacitación y formación</li>
-          <li>Comunicación institucional</li>
+          <li><a href="#servicios"><span class="hs-num">01</span><span class="hs-label">Búsqueda y selección</span><span class="hs-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="#servicios"><span class="hs-num">02</span><span class="hs-label">Evaluación de candidatos</span><span class="hs-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="#servicios"><span class="hs-num">03</span><span class="hs-label">Capacitación y formación</span><span class="hs-arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="#servicios"><span class="hs-num">04</span><span class="hs-label">Comunicación institucional</span><span class="hs-arrow" aria-hidden="true">→</span></a></li>
         </ul>
     </div>
 
