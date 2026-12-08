@@ -168,7 +168,7 @@ em { font-style: italic; }
 .eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--ochre-soft); }
 .hero-title {
   font-family: var(--serif); font-weight: 400; color: #fff;
-  font-size: clamp(40px, 10.5vw, 84px); line-height: 1.02; letter-spacing: -1px;
+  font-size: clamp(33px, 9.6vw, 84px); line-height: 1.02; letter-spacing: -1px;
   margin-bottom: 24px;
 }
 .hero-title .line { display: block; overflow: hidden; padding-bottom: .06em; }
@@ -182,7 +182,8 @@ em { font-style: italic; }
 /* Celular: hero centrado */
 .hero-copy { text-align: center; margin: 0 auto; }
 .hero-copy > * { margin-left: auto; margin-right: auto; }
-.eyebrow { justify-content: center; }
+.eyebrow { flex-direction: column; align-items: center; gap: 4px; }
+.eyebrow span { white-space: nowrap; }
 .eyebrow::before { display: none; }
 .hero-actions .btn { width: 100%; }
 
@@ -445,8 +446,7 @@ em { font-style: italic; }
   .hero-bg::after { background: linear-gradient(180deg, rgba(20, 32, 28, .72) 0%, rgba(30, 58, 50, .86) 100%); }
   .hero-copy { text-align: left; margin: 0; }
   .hero-copy > * { margin-left: 0; margin-right: 0; }
-  .eyebrow { justify-content: flex-start; }
-  .eyebrow::before { display: block; }
+  .eyebrow { align-items: flex-start; }
   .hero-actions { flex-direction: row; align-items: center; gap: 30px; }
   .hero-actions .btn, .process-cta .btn, .form-foot .btn { width: auto; }
   .hero-strip { grid-template-columns: repeat(4, 1fr); }
@@ -578,7 +578,7 @@ em { font-style: italic; }
       </div>
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Consultora en Recursos Humanos · Sur de Córdoba</p>
+          <p class="eyebrow"><span>Consultora en Recursos Humanos</span><span>Sur de Córdoba</span></p>
           <h1 id="hero-title" class="hero-title">
             <span class="line"><span>Encontrar el personal</span></span>
             <span class="line"><span><em>adecuado</em> puede cambiar</span></span>
