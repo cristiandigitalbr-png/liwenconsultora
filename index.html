@@ -827,7 +827,7 @@ em { font-style: italic; }
             <label for="mensaje">Contanos brevemente</label>
             <textarea id="mensaje" name="Mensaje" rows="4" placeholder="Por ejemplo: qué puesto necesitás cubrir y para cuándo."></textarea>
           </div>
-          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
           <div class="form-foot">
             <button type="submit" class="btn btn-solid" id="enviar">Enviar consulta</button>
@@ -883,11 +883,12 @@ em { font-style: italic; }
              (ej.: 5493584123456).
              Mientras esté vacío, los botones de WhatsApp llevan al formulario
              de contacto y el botón flotante queda oculto.
-   formEmail: código de FormSubmit (o email) donde llegan las consultas.
+   web3formsKey: clave de Web3Forms (web3forms.com). Las consultas llegan al
+             correo con el que se creó la clave (liwenrecursoshumanos@gmail.com).
    ═════════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
   whatsapp: "",
-  formEmail: "liwenrecursoshumanos@gmail.com"
+  web3formsKey: "2020b7b8-c2a4-44c5-a594-b549205f8921"
 };
 
 (function () {
@@ -953,7 +954,7 @@ var CONFIG = {
     revealEls.forEach(function (el) { io.observe(el); });
   }
 
-  /* --- Formulario (FormSubmit) --- */
+  /* --- Formulario (Web3Forms) --- */
   var form = document.getElementById('form');
   var msg = document.getElementById('formMsg');
   var btn = document.getElementById('enviar');
@@ -974,36 +975,32 @@ var CONFIG = {
         firstInvalid.focus();
         return;
       }
-      if (form._honey && form._honey.value) return;
-      if (!CONFIG.formEmail) { notify('El formulario todavía no está conectado. Mientras tanto, escribinos por WhatsApp.', 'err'); return; }
+      if (form.botcheck && form.botcheck.checked) return;
+      if (!CONFIG.web3formsKey) { notify('El formulario todavía no está conectado. Mientras tanto, escribinos por WhatsApp.', 'err'); return; }
       if (location.protocol === 'file:') { notify('El formulario funciona solo con la web publicada.', 'err'); return; }
 
-      // Envío clásico (POST normal): el método más compatible con FormSubmit.
-      // La primera vez, FormSubmit muestra una página pidiendo activar el correo.
-      var back = location.origin + location.pathname + '?enviado=1#contacto';
-      function hidden(name, value) {
-        var i = form.querySelector('input[name="' + name + '"]');
-        if (!i) { i = document.createElement('input'); i.type = 'hidden'; i.name = name; form.appendChild(i); }
-        i.value = value;
-      }
-      hidden('_subject', 'Nueva consulta desde la web de Liwen Consultora');
-      hidden('_template', 'table');
-      hidden('_captcha', 'false');
-      hidden('_next', back);
-      form.action = 'https://formsubmit.co/' + CONFIG.formEmail.trim();
-      form.method = 'POST';
+      var data = { access_key: CONFIG.web3formsKey, subject: 'Nueva consulta desde la web de Liwen Consultora', from_name: 'Web Liwen Consultora' };
+      new FormData(form).forEach(function (v, k) { if (k !== 'botcheck') data[k] = v; });
+
       btn.disabled = true; btn.style.opacity = '.7'; btn.textContent = 'Enviando…';
-      HTMLFormElement.prototype.submit.call(form);
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      })
+        .then(function (r) { return r.json().catch(function () { return {}; }); })
+        .then(function (res) {
+          if (res && res.success) {
+            form.reset();
+            notify('¡Gracias! Recibimos tu consulta y te vamos a contactar a la brevedad.', 'ok');
+          } else {
+            notify('No pudimos enviar la consulta. Probá de nuevo en unos minutos.' + (res && res.message ? ' (' + res.message + ')' : ''), 'err');
+          }
+        })
+        .catch(function () { notify('No pudimos enviar la consulta. Revisá tu conexión e intentá de nuevo.', 'err'); })
+        .then(function () { btn.disabled = false; btn.style.opacity = ''; btn.textContent = 'Enviar consulta'; });
     });
 
-    // Si el visitante vuelve con el botón Atrás, reactivar el botón
-    window.addEventListener('pageshow', function () { btn.disabled = false; btn.style.opacity = ''; btn.textContent = 'Enviar consulta'; });
-
-    // Al volver de FormSubmit: mensaje de confirmación
-    if (/[?&]enviado=1/.test(location.search)) {
-      notify('¡Gracias! Recibimos tu consulta y te vamos a contactar a la brevedad.', 'ok');
-      if (history.replaceState) history.replaceState(null, '', location.pathname + '#contacto');
-    }
   }
 
   /* --- Año en el footer --- */
