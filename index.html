@@ -228,6 +228,16 @@ a{color:inherit}
   .contact-points{max-width:360px;margin:0 auto;text-align:left}
   .service{text-align:left}
 }
+
+/* Celular: título en menos líneas (corre natural, sin cortes forzados) */
+@media (max-width:719px){
+  .hero{padding:52px 0 60px}
+  .hero-title{font-size:clamp(25px,7.2vw,32px);line-height:1.15;letter-spacing:-.6px;margin-bottom:16px;max-width:360px;margin-left:auto;margin-right:auto;animation:fadeUp 1s .2s var(--ease) both}
+  .hero-title .line{display:inline;overflow:visible;padding:0}
+  .hero-title .line>span{display:inline;animation:none}
+  .hero-lead{font-size:16px;line-height:1.6;margin-bottom:26px}
+  .eyebrow{margin-bottom:16px;font-size:11px;letter-spacing:1.8px}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
   .js [data-reveal]{opacity:1;transform:none}
